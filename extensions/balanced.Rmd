@@ -1,0 +1,98 @@
+---
+title: "Balanced Dataset vs Imbalanced: Sensitivity"
+date: "27.11.2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+## Import collected data:
+```{r message=FALSE}
+here::i_am("extensions/balanced.Rmd")
+
+reg_final_path <- here::here("replication", "output", "regression_data_final.rds")
+reg_final <- readRDS(reg_final_path)
+
+models_path <- here::here("replication", "output", "models_tech_pharma.rds")
+models_tech_pharma <- readRDS(models_path)
+```
+
+## Balanced Panel Regression
+```{r replace=TRUE}
+# Identify firms observed in all eight years
+firm_years <- table(reg_final$gvkey)
+
+balanced_ids <- names(
+  firm_years[firm_years == 8]
+)
+
+# Keep balanced panel
+balanced_data <- subset(
+  reg_final,
+  gvkey %in% balanced_ids
+)
+
+# Estimate regression
+models_balanced_tech_pharma <- list()
+models_balanced_tech_pharma$fa <- fixest::feols(
+  fa_ratio ~ post:tech_dummy + post:pharma_dummy |
+    gvkey + year,
+  data = balanced_data,
+  vcov = ~gvkey
+)
+models_balanced_tech_pharma$cash <- fixest::feols(
+  cash_ratio ~ post:tech_dummy + post:pharma_dummy |
+    gvkey + year,
+  data = balanced_data,
+  vcov = ~gvkey
+)
+models_balanced_tech_pharma$mkt <- fixest::feols(
+  mkt_ratio ~ post:tech_dummy + post:pharma_dummy |
+    gvkey + year,
+  data = balanced_data,
+  vcov = ~gvkey
+)
+
+# Compare models using clustered standard errors
+models_compared <- c(models_tech_pharma, models_balanced_tech_pharma)[c(1, 4, 2, 5, 3, 6)]
+names(models_compared) <- rep(c("imbalanced", "balanced"), 3)
+fixest::etable(models_compared, vcov = ~gvkey)
+```
+
+## Nice Table Output (Tex)
+```{r}
+fixest::etable(
+  models_compared,
+  vcov = ~gvkey,
+  se.below = FALSE,
+  digits = "r2",
+  dict = c(
+    fa_ratio     = "Financial assets",
+    cash_ratio   = "Cash-like assets",
+    mkt_ratio    = "Marketable assets",
+    post         = "Post",
+    tech_dummy   = "Tech",
+    pharma_dummy = "Pharma"
+  ),
+  headers = list(
+    "Sample" = rep(c("Imbalanced", "Balanced"), times = 3)
+  ),
+  fitstat = ~ n + wr2,
+  digits.stats = "r2",
+  drop.section = "fixef",
+  notes = c(
+    "Standard errors clustered by gvkey are in parentheses.",
+    "All models include firm and year fixed effects.",
+    "The balanced sample uses firms identified by the eight-year panel restriction; the imbalanced sample uses the full regression sample."
+  ),
+  tex = TRUE,
+  file = here::here(
+    "extensions", "output", "balanced_sensitivity_table.tex"
+  ),
+  replace = TRUE
+)
+```
+
+
