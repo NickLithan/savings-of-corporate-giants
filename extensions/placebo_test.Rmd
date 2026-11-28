@@ -22,7 +22,7 @@ We read the final panel data and generate a fake tax reform time variable (`fake
 
 ```{r message=FALSE}
 # Read the data
-here::i_am("extensions/event_study.Rmd")
+here::i_am("extensions/placebo_test.Rmd")
 reg_data_path <- here::here("replication", "output", "regression_data_final.rds")
 reg_data <- readRDS(reg_data_path)
 
