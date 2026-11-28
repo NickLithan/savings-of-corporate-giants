@@ -8,12 +8,14 @@ output:
     code_folding: hide
 ---
 
+## Import collected data:
 ```{r message=FALSE}
 here::i_am("extensions/event_study.Rmd")
 reg_final_path <- here::here("replication", "output", "regression_data_final.rds")
 reg_final <- readRDS(reg_final_path)
 ```
 
+## Run the event study:
 ```{r}
 # Event-study regression with 2017 as reference year
 models_event_tech_pharma <- list()
@@ -44,8 +46,32 @@ models_event_tech_pharma$mkt <- fixest::feols(
 fixest::etable(models_event_tech_pharma, vcov = list("each",'iid', ~gvkey))
 ```
 
+## Compact Output Table
 ```{r}
-# Plot dynamic effects
+fixest::etable(
+  models_event_tech_pharma,
+  vcov = ~gvkey,
+  se.below = FALSE,         # estimate (clustered SE) on one line
+  digits = "r2",            # round to two decimal places
+  dict = c(
+    fa_ratio    = "Financial assets",
+    cash_ratio  = "Cash-like assets",
+    mkt_ratio   = "Marketable assets",
+    tech_dummy  = "Tech",
+    pharma_dummy = "Pharma"
+  ),
+  fitstat = ~ n + wr2,      # observations and within R-squared
+  digits.stats = "r2",
+  drop.section = "fixef",   # state the common fixed effects once instead
+  notes = "All models include firm and year fixed effects. Reference year: 2017.",
+  tex = TRUE,
+  file = here::here("extensions", "output", "event_study_table.tex"),
+  replace = TRUE
+)
+```
+
+## Plot Dynamic Effects
+```{r}
 fixest::iplot(
   models_event_tech_pharma$fa,
   sep = 0,
