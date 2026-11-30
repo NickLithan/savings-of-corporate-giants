@@ -356,6 +356,25 @@ capture.output(
   fixest::etable(models_tech_pharma, vcov = list("each", 'iid', ~gvkey)),
   file = file.path(out_dir, 'table2_panelA_col1-3.txt')
 )
+fixest::etable(
+  models_tech_pharma,
+  vcov = list("each", 'iid', ~gvkey),
+  se.below = FALSE,
+  se.row = TRUE,
+  dict = c(
+    fa_ratio     = "Total FA",
+    cash_ratio   = "Cash-like",
+    mkt_ratio    = "Marketable Securities",
+    post         = "Post",
+    tech_dummy   = "Tech",
+    pharma_dummy = "Pharma"
+  ),
+  fitstat = ~ n + r2 + ar2,
+  drop.section = "fixef",
+  tex = TRUE,
+  file = file.path(out_dir, 'table2_panelA_col1-3.tex'),
+  replace = TRUE
+)
 
 
 message('\nFinished. See output/ for the results.')
