@@ -16,6 +16,11 @@ This repository contains the compressed replication code of Darmouni and Mota (2
     │   └── ...
     └── README.md
 
+Software: R >= 4.4
+Packages Info: see session_info.txt
+
+Master Script: `replication/run_replication.R`. More info: `replication/README.md`
+
 ****
 
 Source:
