@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Savings of Corporate Giants</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a href="#top" class="brand">CORPORATE / GIANTS</a>
+            <nav><a href="#findings">Findings</a><a href="#timeline">Timeline</a><a href="#robustness">Robustness</a><a
+                    href="#quiz">Quiz</a></nav>
+        </div>
+    </header>
+    <main id="top" class="wrap">
+        <section class="hero">
+            <p class="eyebrow">EMPIRICAL METHODS · UZH · 2026</p>
+            <h1>The Savings of<br>Corporate Giants</h1>
+            <p class="lead">Why do large companies hold billions in financial assets? Explore how a US tax reform
+                changed corporate savings.</p>
+            <p class="source">An independent student replication of Darmouni &amp; Mota (2024)</p>
+        </section>
+        <section class="summary">
+            <p class="eyebrow">THE PAPER IN BRIEF</p>
+            <h2>Not all corporate savings serve the same purpose.</h2>
+            <p>Companies hold cash for everyday needs, but they can also invest in securities such as bonds. Before the
+                2017 US tax reform (TCJA), tax incentives encouraged multinationals to keep foreign earnings offshore.
+                The reform changed those incentives. Our replication finds that technology and pharmaceutical firms
+                reduced their securities holdings relative to other firms after the reform, while changes in cash-like
+                assets were not statistically significant.</p>
+            <div class="metrics">
+                <div><strong>−6.23 pp</strong><span>Technology · securities</span></div>
+                <div><strong>−4.94 pp</strong><span>Pharmaceuticals · securities</span></div>
+                <div><strong>1,330</strong><span>Firm-year observations</span></div>
+            </div>
+        </section>
+        <section>
+            <p class="eyebrow">01 / RESEARCH DESIGN</p>
+            <h2>What changed in 2017?</h2>
+            <div class="two">
+                <article>
+                    <h3>Before the reform</h3>
+                    <p>US multinationals could defer US taxes on foreign earnings by keeping them abroad, creating an
+                        incentive to accumulate securities.</p>
+                </article>
+                <article>
+                    <h3>After the reform</h3>
+                    <p>The TCJA changed the tax treatment of foreign earnings, reducing the incentive to retain them
+                        offshore.</p>
+                </article>
+            </div>
+            <p>We compare changes in technology and pharmaceutical firms with changes in other nonfinancial firms from
+                2012 to 2019. This method is called difference-in-differences (DiD). Industry membership is a proxy for
+                tax exposure, not a direct measure.</p>
+            <details>
+                <summary>Explore the econometric model</summary>
+                <p class="formula">Yᵢₜ = αᵢ + γₜ + β₁(Postₜ × Techᵢ) + β₂(Postₜ × Pharmaᵢ) + εᵢₜ</p>
+                <p>Firm fixed effects (αᵢ) account for stable differences between firms; year fixed effects (γₜ) account
+                    for shocks common to firms. A causal interpretation requires parallel trends and no relevant
+                    differential confounding shocks or anticipation.</p>
+            </details>
+        </section>
+        <section id="findings">
+            <p class="eyebrow">02 / MAIN FINDINGS</p>
+            <h2>Which assets declined?</h2>
+            <p>Change the sample or standard errors to explore our regression results. Each estimate is a differential
+                change in the asset-to-total-assets ratio, measured in percentage points (pp), relative to other firms.
+            </p>
+            <div class="panel">
+                <div class="controls"><label>Industry<select id="industry">
+                            <option value="both">Both industries</option>
+                            <option value="Tech">Technology</option>
+                            <option value="Pharma">Pharmaceuticals</option>
+                        </select></label><label>Sample<select id="sample">
+                            <option value="full">Full sample</option>
+                            <option value="balanced">Balanced panel</option>
+                        </select></label><label>Standard errors<select id="se">
+                            <option value="clustered">Firm-clustered</option>
+                            <option value="iid">IID (classical)</option>
+                        </select></label></div>
+                <div class="table-scroll">
+                    <table id="regression"></table>
+                </div>
+                <p id="table-note" class="note" aria-live="polite"></p>
+            </div>
+            <p class="takeaway"><strong>Key takeaway:</strong> The estimated decline is concentrated in marketable
+                securities. Cash-like asset estimates are not statistically significant. This is consistent with a
+                tax-related motive for holding securities.</p>
+        </section>
+        <section id="timeline">
+            <p class="eyebrow">03 / DYNAMIC EVIDENCE</p>
+            <h2>When did corporate savings change?</h2>
+            <p>Explore the yearly differences relative to 2017, the reference year. The shaded period represents the
+                post-reform years.</p>
+            <div class="panel">
+                <div class="controls"><label>Industry<select id="event-industry">
+                            <option value="Tech">Technology</option>
+                            <option value="Pharma">Pharmaceuticals</option>
+                        </select></label><label>Asset category<select id="asset">
+                            <option value="market">Marketable securities</option>
+                            <option value="cash">Cash-like assets</option>
+                            <option value="total">Total financial assets</option>
+                        </select></label><label class="check"><input id="ci" type="checkbox" checked> Show approximate
+                        95% intervals</label></div><svg id="chart" viewBox="0 0 760 390" role="img"
+                    aria-labelledby="chart-title"></svg>
+                <p id="chart-note" class="note" aria-live="polite"></p>
+                <details>
+                    <summary>View underlying estimates</summary>
+                    <div class="table-scroll">
+                        <table id="event-table"></table>
+                    </div>
+                </details>
+            </div>
+            <p class="takeaway"><strong>Key takeaway:</strong> Pre-reform estimates are not statistically significant,
+                and securities decline significantly after 2017. This supports, but does not establish, the parallel
+                trends assumption.</p>
+        </section>
+        <section id="robustness">
+            <p class="eyebrow">04 / ROBUSTNESS</p>
+            <h2>Can we trust the result?</h2>
+            <div class="three">
+                <article><span class="tag">01 · EVENT STUDY</span>
+                    <h3>Different trends?</h3>
+                    <p>No significant pre-reform effects were detected. A test with limited power cannot rule out all
+                        pre-existing differences.</p>
+                </article>
+                <article><span class="tag">02 · BALANCED PANEL</span>
+                    <h3>Changing sample?</h3>
+                    <p>Restricting the sample to firms observed in all eight years leaves the main findings similar
+                        (1,200 observations).</p><a href="#findings" id="balanced-link">Explore balanced panel</a>
+                </article>
+                <article><span class="tag">03 · PLACEBO</span>
+                    <h3>A false reform?</h3>
+                    <p>A fictitious reform in 2015, using 2012–2016 data, yields no statistically significant effects on
+                        total financial assets.</p>
+                    <p class="note">Tech: 0.56 (1.26)<br>Pharma: 1.43 (2.84)<br>847 observations; clustered SEs.</p>
+                </article>
+            </div>
+            <details>
+                <summary>What remains uncertain?</summary>
+                <p>Sector-specific shocks, the influence of very large firms and policy anticipation remain possible
+                    concerns. The placebo test does not establish that firms did not anticipate the actual reform in
+                    2017. Detailed subsidiary-level holdings and internal transfers could provide more direct evidence
+                    of the proposed tax mechanism.</p>
+            </details>
+        </section>
+        <section id="quiz">
+            <p class="eyebrow">05 / TEST YOUR KNOWLEDGE</p>
+            <h2>Think like an empirical researcher.</h2>
+            <p>Three questions of increasing difficulty, with explanations after submission.</p>
+            <div id="questions"></div><button id="grade">Check answers</button> <button id="reset"
+                class="secondary">Reset</button>
+            <p id="score" aria-live="polite"></p>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <h3>Sources &amp; replication</h3>
+            <p>Darmouni, O. &amp; Mota, L. (2024). The Savings of Corporate Giants. <i>The Review of Financial
+                    Studies</i>, 37(10), 3024–3049.</p>
+            <p><a href="https://doi.org/10.1093/rfs/hhae030">Original paper</a> · <a
+                    href="https://doi.org/10.7910/DVN/KDFUHV">Authors’ replication package</a> · <a
+                    href="https://github.com/NickLithan/savings-of-corporate-giants">Group replication code</a></p>
+            <p>All displayed estimates are transcribed from our Problem Set 3 report, Tables 1–4. This website focuses
+                on the 2017 TCJA analysis, not the paper’s separate COVID-19 analysis. Confidence intervals are
+                approximate and use the reported rounded standard errors.</p>
+            <p>
+    Nikita Kliuchnikov · Jan-Andres Alvaro · Kunyan Tan · Chendian Zhang
+</p>
+<p>
+    University of Zurich · Empirical Methods · Fall Semester 2026
+</p>
+        </div>
+    </footer>
+</body>
+
+</html>
