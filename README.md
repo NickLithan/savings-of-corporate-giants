@@ -1,5 +1,7 @@
 # "The Savings of Corporate Giants"
 
+### See more on our [website](https://nicklithan.github.io/savings-of-corporate-giants/)!
+
 This repository contains the compressed replication code of Darmouni and Mota (2024). This is the structure of the repository:
 
 
@@ -14,6 +16,7 @@ This repository contains the compressed replication code of Darmouni and Mota (2
     │   ├── optional_diagnostics.R  # diagnostics of dataset reproduction
     │   ├── run_replication.R       # the main replication script
     │   └── ...
+    ├── website                     # the website files
     └── README.md
 
 Software: R >= 4.4
